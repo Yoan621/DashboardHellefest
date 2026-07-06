@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hellfest • Dashboard Data Driven</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+<div class="app">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-mark">☠</span>
+      <span class="brand-name">HELLFEST<br><small>DATA CONTROL</small></span>
+    </div>
+
+    <nav class="nav">
+      <div class="nav-label">Menu</div>
+      <a href="#kpis" class="nav-item active" data-section="kpis"><span>◈</span> Dashboard</a>
+      <a href="#charts" class="nav-item" data-section="charts"><span>◈</span> Graphiques</a>
+      <a href="#alerts" class="nav-item" data-section="alerts"><span>◈</span> Alertes</a>
+      <a href="#personas" class="nav-item" data-section="personas"><span>◈</span> Personas</a>
+      <a href="#data" class="nav-item" data-section="data"><span>◈</span> Données brutes</a>
+
+      <div class="nav-label">Édition</div>
+      <div class="edition-switch">
+        <button class="ed-btn active" data-year="2026">2026</button>
+        <button class="ed-btn" data-year="2025">2025</button>
+      </div>
+    </nav>
+
+    <div class="sidebar-foot">
+      <div class="rfid-chip">
+        <span class="dot live"></span> Live · Clisson
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <header class="topbar">
+      <div>
+        <h1>Bonjour Organisateur 🤘</h1>
+        <p class="sub">Vue d'ensemble Hellfest — édition <strong id="editionYear">2026</strong> · 4 jours · Clisson</p>
+      </div>
+      <div class="topbar-actions">
+        <div class="search"><input type="text" placeholder="Rechercher un KPI, une scène..."></div>
+        <div class="avatar">CD</div>
+      </div>
+    </header>
+
+    <!-- PRIORITY KPIs -->
+    <section id="kpis" class="section">
+      <div class="section-head">
+        <h2>4 KPI prioritaires</h2>
+        <span class="section-tag">Statut global : <span id="globalStatus" class="tag-pill ok">Sain</span></span>
+      </div>
+
+      <div class="priority-grid" id="priorityGrid"></div>
+
+      <div class="section-head" style="margin-top:32px">
+        <h2>15 KPI suivis</h2>
+        <span class="section-tag" id="lastUpdate">Mis à jour il y a 4 min</span>
+      </div>
+      <div class="kpi-grid" id="kpiGrid"></div>
+    </section>
+
+    <!-- CHARTS -->
+    <section id="charts" class="section">
+      <div class="section-head"><h2>Graphiques</h2></div>
+      <div class="charts-grid">
+
+        <div class="card chart-card span2">
+          <div class="card-head">
+            <h3>Fréquentation par scène (pic, en milliers)</h3>
+          </div>
+          <canvas id="chartScenes"></canvas>
+        </div>
+
+        <div class="card chart-card">
+          <div class="card-head"><h3>Répartition du CA</h3></div>
+          <canvas id="chartRevenue"></canvas>
+        </div>
+
+        <div class="card chart-card span2">
+          <div class="card-head"><h3>Satisfaction & NPS — jour par jour</h3></div>
+          <canvas id="chartSatisfaction"></canvas>
+        </div>
+
+        <div class="card chart-card">
+          <div class="card-head"><h3>2026 vs 2025 — comparatif</h3></div>
+          <canvas id="chartCompare"></canvas>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ALERTS -->
+    <section id="alerts" class="section">
+      <div class="section-head"><h2>Alertes en temps réel</h2></div>
+      <div class="alerts-list" id="alertsList"></div>
+    </section>
+
+    <!-- PERSONAS -->
+    <section id="personas" class="section">
+      <div class="section-head"><h2>Cibles & personas</h2></div>
+      <div class="persona-grid">
+        <div class="card persona-card">
+          <div class="persona-head">
+            <div class="persona-avatar">T</div>
+            <div>
+              <h3>Thomas — le passionné de métal</h3>
+              <p class="muted">28 ans · Développeur informatique · Nantes</p>
+            </div>
+          </div>
+          <p>Objectif : voir ses groupes préférés, découvrir de nouveaux artistes, retrouver ses amis.</p>
+          <div class="chips">
+            <span class="chip">Programmation</span>
+            <span class="chip">Ambiance</span>
+            <span class="chip">Restauration</span>
+          </div>
+        </div>
+        <div class="card persona-card">
+          <div class="persona-head">
+            <div class="persona-avatar">S</div>
+            <div>
+              <h3>Sarah — la festivalière curieuse</h3>
+              <p class="muted">24 ans · Étudiante en communication · Bordeaux</p>
+            </div>
+          </div>
+          <p>Objectif : expérience immersive avec ses amis, découvrir l'univers metal.</p>
+          <div class="chips">
+            <span class="chip">Immersion</span>
+            <span class="chip">Décors</span>
+            <span class="chip">Réseaux sociaux</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RAW DATA -->
+    <section id="data" class="section">
+      <div class="section-head"><h2>Données brutes (échantillon simulé)</h2></div>
+      <div class="card table-card">
+        <table id="dataTable">
+          <thead>
+            <tr>
+              <th>Festivalier ID</th><th>Âge</th><th>Ville</th><th>Jours présence</th>
+              <th>Dépense cashless (€)</th><th>Scène favorite</th><th>Satisfaction</th><th>NPS</th>
+            </tr>
+          </thead>
+          <tbody id="dataTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="footer">
+      Données simulées à des fins pédagogiques — CAS Data Driven Social Media Event · Hellfest 2026
+    </footer>
+
+  </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
