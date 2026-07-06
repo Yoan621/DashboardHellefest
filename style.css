@@ -163,6 +163,16 @@ body::before{
 .chart-card.span2{grid-column: span 2;}
 .card-head h3{margin:0 0 12px; font-size:13px; font-weight:600; color:var(--bone); font-family:'IBM Plex Mono', monospace; text-transform:uppercase; letter-spacing:.5px;}
 
+/* SALES FUNNEL */
+.funnel-layout{display:grid; grid-template-columns:1.3fr 1fr; gap:18px; align-items:start;}
+.funnel-chart-card canvas{max-height:340px;}
+.funnel-table-card td:nth-child(3), .funnel-table-card td:nth-child(4){font-family:'IBM Plex Mono', monospace;}
+.funnel-table-card td.drop-neg{color:var(--crit);}
+
+@media (max-width:900px){
+  .funnel-layout{grid-template-columns:1fr;}
+}
+
 /* ALERTS */
 .alerts-list{display:flex; flex-direction:column; gap:10px;}
 .alert-row{

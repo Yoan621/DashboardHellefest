@@ -25,6 +25,10 @@ const DATA = {
     ],
     scenes: { labels:["Mainstage 1","Mainstage 2","Altar","Valley","Warzone","Temple"], data:[58200,49500,31200,27800,24100,19600] },
     revenue: { labels:["Restauration","Merchandising","Boissons","Camping/Parking"], data:[1240000,980000,1510000,410000] },
+    funnel: {
+      labels:["Visiteurs site", "Vue billetterie", "Ajout panier", "Paiement lancé", "Achat confirmé"],
+      data:[850000, 320000, 96000, 61000, 54000]
+    },
     satisfactionByDay: {
       labels:["J1 - Jeu","J2 - Ven","J3 - Sam","J4 - Dim"],
       satisfaction:[8.1,8.5,8.9,8.7],
@@ -70,6 +74,10 @@ const DATA = {
     ],
     scenes: { labels:["Mainstage 1","Mainstage 2","Altar","Valley","Warzone","Temple"], data:[53100,44700,28900,25100,26800,17300] },
     revenue: { labels:["Restauration","Merchandising","Boissons","Camping/Parking"], data:[1080000,860000,1360000,380000] },
+    funnel: {
+      labels:["Visiteurs site", "Vue billetterie", "Ajout panier", "Paiement lancé", "Achat confirmé"],
+      data:[710000, 265000, 74000, 46000, 39000]
+    },
     satisfactionByDay: {
       labels:["J1 - Jeu","J2 - Ven","J3 - Sam","J4 - Dim"],
       satisfaction:[7.6,8.0,8.4,8.3],
@@ -149,6 +157,50 @@ function renderAlerts(d){
     </div>`).join("");
 }
 
+const FUNNEL_RAMP = ["#f3d3d7","#e2a3ac","#cf7683","#b84a56","#9c2435"];
+
+function renderFunnelTable(d){
+  const el = document.getElementById("funnelTableBody");
+  const top = d.funnel.data[0];
+  el.innerHTML = d.funnel.labels.map((label, i) => {
+    const val = d.funnel.data[i];
+    const pctOfTop = ((val / top) * 100).toFixed(1);
+    const prev = i === 0 ? null : d.funnel.data[i-1];
+    const drop = i === 0 ? "—" : `-${(100 - (val/prev*100)).toFixed(1)}%`;
+    const dropClass = i === 0 ? "" : "drop-neg";
+    return `<tr>
+      <td>${label}</td>
+      <td>${fmt(val)}</td>
+      <td>${pctOfTop}%</td>
+      <td class="${dropClass}">${drop}</td>
+    </tr>`;
+  }).join("");
+
+  const globalConv = ((d.funnel.data[d.funnel.data.length-1] / top) * 100).toFixed(1);
+  document.getElementById("funnelConv").textContent = `Taux de conversion global : ${globalConv}%`;
+}
+
+function renderFunnelChart(d){
+  charts.funnel = new Chart(document.getElementById("chartFunnel"), {
+    type:"bar",
+    data:{
+      labels:d.funnel.labels,
+      datasets:[{ data:d.funnel.data, backgroundColor:FUNNEL_RAMP, borderRadius:0 }]
+    },
+    options:{
+      indexAxis:"y",
+      plugins:{
+        legend:{display:false},
+        tooltip:{ callbacks:{ label:(ctx)=> fmt(ctx.parsed.x) } }
+      },
+      scales:{
+        x:{ticks:{color:AXIS_COLOR}, grid:{color:GRID_COLOR}},
+        y:{ticks:{color:AXIS_COLOR}, grid:{display:false}}
+      }
+    }
+  });
+}
+
 function renderTable(d){
   const el = document.getElementById("dataTableBody");
   el.innerHTML = d.table.map(r => `
@@ -216,6 +268,8 @@ function renderCharts(d){
     }
   });
 
+  renderFunnelChart(d);
+
   const cur = DATA[2026], prev = DATA[2025];
   charts.compare = new Chart(document.getElementById("chartCompare"), {
     type:"bar",
@@ -242,6 +296,7 @@ function render(year){
   document.getElementById("editionYear").textContent = year;
   renderPriority(d);
   renderKpiGrid(d);
+  renderFunnelTable(d);
   renderAlerts(d);
   renderTable(d);
   renderCharts(d);

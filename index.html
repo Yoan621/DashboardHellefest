@@ -22,6 +22,7 @@
       <div class="nav-label">Menu</div>
       <a href="#kpis" class="nav-item active" data-section="kpis"><span>◈</span> Dashboard</a>
       <a href="#charts" class="nav-item" data-section="charts"><span>◈</span> Graphiques</a>
+      <a href="#funnel" class="nav-item" data-section="funnel"><span>◈</span> Tunnel de vente</a>
       <a href="#alerts" class="nav-item" data-section="alerts"><span>◈</span> Alertes</a>
       <a href="#personas" class="nav-item" data-section="personas"><span>◈</span> Personas</a>
       <a href="#data" class="nav-item" data-section="data"><span>◈</span> Données brutes</a>
@@ -97,6 +98,27 @@
           <canvas id="chartCompare"></canvas>
         </div>
 
+      </div>
+    </section>
+
+    <!-- SALES FUNNEL -->
+    <section id="funnel" class="section">
+      <div class="section-head">
+        <h2>Tunnel de vente — Billetterie</h2>
+        <span class="section-tag" id="funnelConv">Taux de conversion global : —</span>
+      </div>
+      <div class="funnel-layout">
+        <div class="card chart-card funnel-chart-card">
+          <canvas id="chartFunnel"></canvas>
+        </div>
+        <div class="card table-card funnel-table-card">
+          <table id="funnelTable">
+            <thead>
+              <tr><th>Étape</th><th>Visiteurs / actions</th><th>% de l'entrée</th><th>Chute vs étape préc.</th></tr>
+            </thead>
+            <tbody id="funnelTableBody"></tbody>
+          </table>
+        </div>
       </div>
     </section>
 
